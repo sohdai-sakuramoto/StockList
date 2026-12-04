@@ -1,0 +1,33 @@
+{
+  "schema": "stocklist-quotes/1",
+  "updated_at": "2026-12-04T15:51:30.058Z",
+  "source": "Yahoo Finance(約20分遅延の参考値)",
+  "delayed": true,
+  "nikkei": {
+    "name": "日経平均",
+    "price": 59944.73,
+    "prev_close": 61609.9,
+    "change_pct": -0.027,
+    "market_time": 1796366703
+  },
+  "stocks": [
+    {
+      "code": "7203.T",
+      "name": "トヨタ",
+      "price": 3474,
+      "change_pct": 0.0078
+    },
+    {
+      "code": "6758.T",
+      "name": "ソニーG",
+      "price": 4247,
+      "change_pct": -0.0212
+    },
+    {
+      "code": "8306.T",
+      "name": "三菱UFJ",
+      "price": 3271,
+      "change_pct": -0.0247
+    }
+  ]
+}
