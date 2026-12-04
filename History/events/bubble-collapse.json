@@ -2,7 +2,7 @@
   "id": "bubble-collapse",
   "title": "バブル崩壊",
   "source": "real",
-  "generated_at": "2026-12-03T11:09:02.414Z",
+  "generated_at": "2026-12-04T17:49:37.461Z",
   "granularity": "month",
   "window": [
     "1990-01-04",
@@ -46,7 +46,7 @@
       "close": 7054.98,
       "drawdown": -0.8187
     },
-    "as_of": "2026-12-02"
+    "as_of": "2026-12-04"
   },
   "points": [
     {

@@ -2,7 +2,7 @@
   "id": "securities-recession",
   "title": "証券不況",
   "source": "real",
-  "generated_at": "2026-12-03T11:09:02.388Z",
+  "generated_at": "2026-12-04T17:49:37.428Z",
   "granularity": "week",
   "window": [
     "1961-07-19",
@@ -42,7 +42,7 @@
       "close": 1081.51
     },
     "later_low": null,
-    "as_of": "2026-12-02"
+    "as_of": "2026-12-04"
   },
   "points": [
     {
