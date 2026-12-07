@@ -2,7 +2,7 @@
   "id": "it-bubble",
   "title": "ITバブル崩壊",
   "source": "real",
-  "generated_at": "2026-12-04T17:49:37.477Z",
+  "generated_at": "2026-12-07T22:40:15.260Z",
   "granularity": "month",
   "window": [
     "2000-04-13",
@@ -46,7 +46,7 @@
       "close": 7054.98,
       "drawdown": -0.6614
     },
-    "as_of": "2026-12-04"
+    "as_of": "2026-12-07"
   },
   "points": [
     {
