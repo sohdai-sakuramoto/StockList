@@ -2,7 +2,7 @@
   "id": "lehman",
   "title": "リーマンショック",
   "source": "real",
-  "generated_at": "2026-12-07T22:40:15.273Z",
+  "generated_at": "2026-12-08T21:14:47.127Z",
   "granularity": "week",
   "window": [
     "2008-08-18",
@@ -46,7 +46,7 @@
       "close": 7054.98,
       "drawdown": -0.6137
     },
-    "as_of": "2026-12-07"
+    "as_of": "2026-12-08"
   },
   "points": [
     {
