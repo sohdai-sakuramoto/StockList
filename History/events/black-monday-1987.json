@@ -2,7 +2,7 @@
   "id": "black-monday-1987",
   "title": "ブラックマンデー",
   "source": "real",
-  "generated_at": "2026-12-08T21:14:47.079Z",
+  "generated_at": "2026-12-09T23:57:59.496Z",
   "granularity": "week",
   "window": [
     "1987-10-16",
@@ -42,7 +42,7 @@
       "close": 21910.08
     },
     "later_low": null,
-    "as_of": "2026-12-08"
+    "as_of": "2026-12-09"
   },
   "points": [
     {
