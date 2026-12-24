@@ -2,7 +2,7 @@
   "id": "oil-shock-1973",
   "title": "第一次オイルショック",
   "source": "real",
-  "generated_at": "2026-12-23T16:25:46.170Z",
+  "generated_at": "2026-12-24T16:14:55.324Z",
   "granularity": "week",
   "window": [
     "1973-01-25",
@@ -42,7 +42,7 @@
       "close": 4477.58
     },
     "later_low": null,
-    "as_of": "2026-12-23"
+    "as_of": "2026-12-24"
   },
   "points": [
     {
