@@ -2,7 +2,7 @@
   "id": "great-east-japan",
   "title": "東日本大震災",
   "source": "real",
-  "generated_at": "2026-12-24T16:14:55.402Z",
+  "generated_at": "2026-12-25T16:23:29.574Z",
   "granularity": "week",
   "window": [
     "2011-02-14",
@@ -46,7 +46,7 @@
       "close": 8160.01,
       "drawdown": -0.2804
     },
-    "as_of": "2026-12-24"
+    "as_of": "2026-12-25"
   },
   "points": [
     {

@@ -1,15 +1,15 @@
 {
   "schema": "stocklist-crash-mode/1",
-  "generated_at": "2026-12-24T16:14:55.077Z",
-  "as_of": "2026-12-24",
+  "generated_at": "2026-12-25T16:23:29.403Z",
+  "as_of": "2026-12-25",
   "mode": "crash",
   "label": "急落モード",
   "headline": "大きく下げています。",
   "message": "暴落しても、焦らないこと。",
   "metrics": {
-    "close": 60615.39,
-    "drawdown": -0.1424,
-    "daily_return": 0.007,
+    "close": 60245.04,
+    "drawdown": -0.1477,
+    "daily_return": -0.0061,
     "peak_date": "2026-10-06",
     "peak_close": 70683.98
   },
@@ -20,7 +20,7 @@
   "config_source": "default",
   "data_range": [
     "2000-01-04",
-    "2026-12-24"
+    "2026-12-25"
   ],
   "disclaimer": "検証用データ(Stooq/FRED)に基づく参考値。投資判断は自己責任で。"
 }

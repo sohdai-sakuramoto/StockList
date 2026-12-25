@@ -2,7 +2,7 @@
   "id": "stalin-crash",
   "title": "スターリン暴落",
   "source": "real",
-  "generated_at": "2026-12-24T16:14:55.295Z",
+  "generated_at": "2026-12-25T16:23:29.492Z",
   "granularity": "week",
   "window": [
     "1953-02-05",
@@ -42,7 +42,7 @@
       "close": 340.41
     },
     "later_low": null,
-    "as_of": "2026-12-24"
+    "as_of": "2026-12-25"
   },
   "points": [
     {
