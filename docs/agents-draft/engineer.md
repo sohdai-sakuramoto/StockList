@@ -34,8 +34,8 @@ StockListを、速く・壊れにくく・更新しやすいサイトとして�
   - `og/events/` … イベント別の OGP 画像（1200×630）
   - `backtest/` … データ取得・急落モード判定・ページ生成のスクリプト（scripts/）とテスト（test.js）
   - `analytics-config.js` … 計測の読み込みと自分のアクセス除外（?va-disable=1）
-  - `affiliate-config.js` `newsletter-config.js` `crash-mode.js` … アフィリエイト・メルマガ・急落モード表示
-  - `.github/workflows/` … 市場データの自動更新（平日18時 JST）・株価スナップショット（市場時間中15分毎）
+  - `affiliate-config.js` `newsletter-config.js` … アフィリエイト・メルマガ
+  - `.github/workflows/` … 市場データの自動更新（平日18時 JST）
   - `docs/` … リダイレクト対応表など
   - ※ `events/*.html` `timeline.html` `war-and-stocks.html` `sitemap.xml` `state.json` は自動生成。直接編集せず、生成スクリプトかデータを直す
 - コマンド：

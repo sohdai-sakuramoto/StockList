@@ -4,7 +4,7 @@
  *
  * 採用設定(best_config.json 相当)で状態機械を最新データまで回し、
  * 「今サイトがどのモードか」を site 直下の state.json に書き出す。
- * サイト側 (crash-mode.js) はこの state.json を読んで自動でモードを切り替える。
+ * サイト側 (/now) はこの state.json を読んで現在の下落率などを表示する。
  *
  * 実行:
  *   node backtest/scripts/update_state.mjs                 # 最新データを取得(Stooq→FRED)して更新

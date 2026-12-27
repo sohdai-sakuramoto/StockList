@@ -161,10 +161,8 @@ export function crashRankingHtml({ rows, daily = null, slugOf = {}, siteUrl }) {
   <meta property="og:url" content="${url}" />
   <meta property="og:image" content="${ogImg}" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="stylesheet" href="/crash-mode.css" />
   <link rel="stylesheet" href="/site-header.css" />
   <link rel="stylesheet" href="/newsletter.css" />
-  <script src="/crash-mode.js" data-state="/state.json" defer></script>
   <script src="/newsletter-config.js" defer></script>
   <script type="application/ld+json">${JSON.stringify(article)}</script>
   <script type="application/ld+json">${JSON.stringify(breadcrumb)}</script>

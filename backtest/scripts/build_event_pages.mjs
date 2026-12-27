@@ -218,11 +218,9 @@ function pageHtml(cfg, series) {
   <meta name="twitter:description" content="${esc(desc)}" />
   <meta name="twitter:image" content="${ogImg}" />
   <meta name="twitter:image:alt" content="${esc(og.alt)}" />
-  <link rel="stylesheet" href="/crash-mode.css" />
   <link rel="stylesheet" href="/site-header.css" />
   <link rel="stylesheet" href="/events/viewer.css" />
   <link rel="stylesheet" href="/newsletter.css" />
-  <script src="/crash-mode.js" data-state="/state.json" defer></script>
   <script src="/newsletter-config.js" defer></script>
   <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
   <script type="application/ld+json">${JSON.stringify(breadcrumb)}</script>
@@ -372,10 +370,8 @@ function timelineHtml(items, info) {
   <meta property="og:url" content="${url}" />
   <meta property="og:image" content="${ogImg}" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="stylesheet" href="/crash-mode.css" />
   <link rel="stylesheet" href="/site-header.css" />
   <link rel="stylesheet" href="/newsletter.css" />
-  <script src="/crash-mode.js" data-state="/state.json" defer></script>
   <script src="/newsletter-config.js" defer></script>
   <script type="application/ld+json">${JSON.stringify(breadcrumb)}</script>
   <script defer src="/site-config.js"></script>
