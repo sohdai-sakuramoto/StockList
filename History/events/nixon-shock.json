@@ -2,7 +2,7 @@
   "id": "nixon-shock",
   "title": "ニクソンショック",
   "source": "real",
-  "generated_at": "2026-12-28T19:54:44.263Z",
+  "generated_at": "2026-12-29T17:01:39.974Z",
   "granularity": "week",
   "window": [
     "1971-08-15",
@@ -42,7 +42,7 @@
       "close": 2530.48
     },
     "later_low": null,
-    "as_of": "2026-12-28"
+    "as_of": "2026-12-29"
   },
   "points": [
     {

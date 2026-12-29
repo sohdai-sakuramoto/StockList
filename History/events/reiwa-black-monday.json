@@ -2,7 +2,7 @@
   "id": "reiwa-black-monday",
   "title": "令和のブラックマンデー",
   "source": "real",
-  "generated_at": "2026-12-28T19:54:44.318Z",
+  "generated_at": "2026-12-29T17:01:40.039Z",
   "granularity": "week",
   "window": [
     "2024-07-12",
@@ -46,7 +46,7 @@
       "close": 31136.58,
       "drawdown": -0.2626
     },
-    "as_of": "2026-12-28"
+    "as_of": "2026-12-29"
   },
   "points": [
     {
