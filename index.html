@@ -71,6 +71,7 @@
           .hub-sec-h h2 { margin:0; font-size:18px; font-weight:800; border-left:4px solid var(--accent); padding-left:10px; line-height:1.4; }
           .hub-sec-h a { color:var(--accent); font-size:13px; font-weight:700; white-space:nowrap; }
           .hub-sec-h a:hover { text-decoration:underline; }
+          .hub-sec-lead { margin:-4px 0 10px; font-size:13px; color:var(--ink-2); line-height:1.6; }
           .hub-rank { list-style:none; margin:0; padding:0; background:var(--surface); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
           .hub-rank li { display:flex; align-items:center; gap:10px; padding:10px 14px; border-top:1px solid var(--line); font-size:14px; }
           .hub-rank li:first-child { border-top:0; }
@@ -83,6 +84,7 @@
           .hub-rank .p { font-weight:800; font-variant-numeric:tabular-nums; }
           .hub-grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:10px; }
           @media (min-width:720px) { .hub-grid { grid-template-columns:repeat(4, 1fr); } }
+          @media (max-width:420px) { .hub-sec-h h2 { font-size:16px; } }
           .hub-ev { display:flex; flex-direction:column; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:12px; transition:.15s; }
           .hub-ev:hover { border-color:var(--accent); transform:translateY(-2px); }
           .hub-ev .t { font-weight:800; font-size:15px; line-height:1.4; }
@@ -130,15 +132,16 @@
 
     <section class="hub-now" aria-label="いまの日経平均株価">
       <div class="hub-now-grid">
-        <div><p class="k">日経平均株価（2026年12月25日終値）</p><p class="v">60,245<small>円</small></p></div>
-        <div><p class="k">直近高値（2026年10月6日）から</p><p class="v neg">−14.77%</p></div>
+        <div><p class="k">日経平均株価（2026年12月29日終値）</p><p class="v">60,756<small>円</small></p></div>
+        <div><p class="k">直近高値（2026年10月6日）から</p><p class="v neg">−14.05%</p></div>
       </div>
       <a class="hub-btn" href="/now">いまの下落を過去の暴落と比べる →</a>
       <p class="hub-note">※検証用データ（Stooq/FRED）に基づく参考値です。</p>
     </section>
 
     <section class="hub-sec" aria-labelledby="hub-rank-h">
-      <div class="hub-sec-h"><h2 id="hub-rank-h">1日の下落率ランキング</h2><a href="/crash-ranking">すべて見る →</a></div>
+      <div class="hub-sec-h"><h2 id="hub-rank-h">【歴代】1日の下落率ランキング</h2><a href="/crash-ranking">すべて見る →</a></div>
+      <p class="hub-sec-lead">日経平均株価が前日の終値から1日で大きく下げた日の、歴代上位5日です（2024年8月7日時点の集計）。</p>
       <ol class="hub-rank"><li><span class="n">1</span><span class="d"><a href="/events/black-monday-1987">1987年10月20日</a><i>ブラックマンデー</i></span><span class="p">−14.90%</span></li><li><span class="n">2</span><span class="d"><a href="/events/reiwa-black-monday">2024年8月5日</a><i>令和のブラックマンデー</i></span><span class="p">−12.40%</span></li><li><span class="n">3</span><span class="d"><a href="/events/lehman-shock">2008年10月16日</a><i>リーマンショック</i></span><span class="p">−11.41%</span></li><li><span class="n">4</span><span class="d"><a href="/events/great-east-japan-earthquake">2011年3月15日</a><i>東日本大震災</i></span><span class="p">−10.55%</span></li><li><span class="n">5</span><span class="d"><a href="/events/stalin-crash">1953年3月5日</a><i>スターリン暴落</i></span><span class="p">−10.00%</span></li></ol>
       <p class="hub-note">出典：日本経済新聞社のデータをもとに三菱UFJアセットマネジメントが作成した表(2024年8月7日現在)</p>
     </section>

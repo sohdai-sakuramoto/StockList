@@ -42,7 +42,8 @@ export function homeHubHtml({ state, daily, events, slugOf }) {
   const r = daily && daily.by_rate;
   const rankHtml = r ? `
     <section class="hub-sec" aria-labelledby="hub-rank-h">
-      <div class="hub-sec-h"><h2 id="hub-rank-h">1日の下落率ランキング</h2><a href="/crash-ranking">すべて見る →</a></div>
+      <div class="hub-sec-h"><h2 id="hub-rank-h">【歴代】1日の下落率ランキング</h2><a href="/crash-ranking">すべて見る →</a></div>
+      <p class="hub-sec-lead">日経平均株価が前日の終値から1日で大きく下げた日の、歴代上位5日です${r.as_of ? `（${jaDate(r.as_of)}時点の集計）` : ""}。</p>
       <ol class="hub-rank">${r.items.slice(0, 5).map((it, i) => {
         const slug = it.event && slugOf[it.event];
         const date = jaDate(it.date);
