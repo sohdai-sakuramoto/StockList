@@ -18,6 +18,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadData } from "../backtest.js";
+import { mergeDailyRanking } from "./daily_ranking.mjs";
 
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const OUT_DIR = path.resolve(SCRIPT_DIR, "..", "..", "History", "events", "features");
@@ -77,6 +78,15 @@ async function main() {
   fs.writeFileSync(path.join(OUT_DIR, "war.json"),
     JSON.stringify({ generated_at: new Date().toISOString(), as_of: rows[rows.length - 1].date, before: BEFORE, after: AFTER, wars }, null, 1) + "\n", "utf8");
   console.log("[out] History/events/features/war.json");
+
+  // 1日の下落ランキング(歴代): 出典の表 + それ以降の終値から計算した下落
+  const basePath = path.join(OUT_DIR, "daily-drops.json");
+  if (fs.existsSync(basePath)) {
+    const daily = mergeDailyRanking(JSON.parse(fs.readFileSync(basePath, "utf8")), rows);
+    fs.writeFileSync(path.join(OUT_DIR, "daily-ranking.json"), JSON.stringify(daily, null, 1) + "\n", "utf8");
+    const added = [...daily.by_rate.items, ...daily.by_points.items].filter((it) => it.auto).map((it) => it.date);
+    console.log(`[out] History/events/features/daily-ranking.json(${daily.by_rate.through} まで反映${added.length ? `、追加: ${[...new Set(added)].join(", ")}` : ""})`);
+  }
 }
 
 const isDirectRun = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);

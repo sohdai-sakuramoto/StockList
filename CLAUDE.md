@@ -56,7 +56,7 @@ StocList claude.md
   - `affiliate-config.js` `newsletter-config.js` … アフィリエイト・メルマガ
   - `.github/workflows/` … 市場データの自動更新（平日18時 JST）
   - `docs/` … リダイレクト対応表など
-  - ※ `events/*.html` `timeline.html` `war-and-stocks.html` `crash-ranking.html` `sitemap.xml` `state.json` は自動生成。直接編集せず、生成スクリプトかデータを直す
+  - ※ `events/*.html` `timeline.html` `war-and-stocks.html` `crash-ranking.html` `sitemap.xml` `state.json` `History/events/features/daily-ranking.json` は自動生成。直接編集せず、生成スクリプトかデータを直す
 - コマンド：
   - テスト：`npm --prefix backtest test`
   - ページ再生成：`node backtest/scripts/build_event_pages.mjs`（イベントページ・年表・特集・暴落ランキング・sitemap）

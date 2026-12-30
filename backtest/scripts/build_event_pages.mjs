@@ -19,6 +19,7 @@ import { warFeatureHtml } from "./feature_war.mjs";
 import { crashRankingHtml } from "./feature_ranking.mjs";
 import { siteHeaderHtml, breadcrumbLd, injectStaticPages } from "./site_header.mjs";
 import { injectHomeHub } from "./home_hub.mjs";
+import { loadDailyRanking } from "./daily_ranking.mjs";
 import { selectCompare, selectRelated, compareHtml, nextReadHtml, followHtml } from "./event_nav.mjs";
 
 const SITE_URL = "https://www.stocklist.jp"; // ← 独自ドメイン導入時に変更
@@ -509,12 +510,11 @@ function timelineHtml(items, info) {
 
 let ALL = [];
 let NAV = {};  // navigation.json
-let DAILY = null; // features/daily-drops.json(1日の下落ランキング)
+let DAILY = null; // features/daily-ranking.json(1日の下落ランキング。無ければ daily-drops.json)
 let EVS = [];  // 回遊導線用のイベント要約(結論データのあるイベントのみ。数値は conclusion から)
 function main() {
   ALL = JSON.parse(fs.readFileSync(EVENTS_JSON, "utf8"));
-  const dailyJson = path.join(DATA_DIR, "features", "daily-drops.json");
-  DAILY = fs.existsSync(dailyJson) ? JSON.parse(fs.readFileSync(dailyJson, "utf8")) : null;
+  DAILY = loadDailyRanking(path.join(DATA_DIR, "features"));
   NAV = fs.existsSync(NAV_JSON) ? JSON.parse(fs.readFileSync(NAV_JSON, "utf8")) : {};
   EVS = [];
   for (const cfg of ALL) {
@@ -572,8 +572,7 @@ function main() {
 
   // 横断ページ「暴落の歴史ランキング」: 各イベントの結論データから静的生成
   // 1日の下落ランキング(手入力・出典つき)。無ければ節ごと省略
-  const dailyPath = path.join(DATA_DIR, "features", "daily-drops.json");
-  const daily = fs.existsSync(dailyPath) ? JSON.parse(fs.readFileSync(dailyPath, "utf8")) : null;
+  const daily = DAILY;
   if (!daily) console.warn("[warn] features/daily-drops.json が無いため、1日の下落ランキングは省略");
   const slugOf = Object.fromEntries(Object.entries(info).map(([id, v]) => [id, v.slug]));
   fs.writeFileSync(path.join(REPO_ROOT, "crash-ranking.html"), crashRankingHtml({ rows: ranking, daily, slugOf, siteUrl: SITE_URL }), "utf8");

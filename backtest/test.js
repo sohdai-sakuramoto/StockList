@@ -400,6 +400,29 @@ test("1日の下落ランキング: 値の順に並び、データに出典と�
   for (const it of real.recent.items) assert.ok(it.source, `${it.date} に出典がある`);
 });
 
+test("1日の下落ランキング: 出典の表の日付より後の下落だけを終値から計算して差し込む", async () => {
+  const { mergeDailyRanking, dropsAfter } = await import("./scripts/daily_ranking.mjs");
+  const base = {
+    by_rate: { as_of: "2000-01-04", items: [{ date: "1999-01-01", pct: -10, change: -100 }, { date: "1999-02-01", pct: -6, change: -60 }] },
+    by_points: { as_of: "2000-01-04", items: [{ date: "1999-01-01", pct: -10, change: -100 }, { date: "1999-02-01", pct: -6, change: -60 }] },
+  };
+  const rows = [
+    { date: "2000-01-03", close: 1000 },
+    { date: "2000-01-04", close: 500 },  // as_of 当日: 表にある扱いなので数えない
+    { date: "2000-01-05", close: 465 },  // −7%(下落率2位に入る)・−35円(下げ幅は圏外)
+    { date: "2000-01-06", close: 480 },  // 上昇は数えない
+    { date: "2000-01-31", close: 300 },  // 前の終値から10日超空いている(データ欠落)ので数えない
+  ];
+  assert.deepEqual(dropsAfter(rows, "2000-01-04").map((r) => r.date), ["2000-01-05"]);
+  const m = mergeDailyRanking(base, rows);
+  assert.deepEqual(m.by_rate.items.map((r) => r.date), ["1999-01-01", "2000-01-05"], "件数は表と同じで、下位がはみ出す");
+  assert.equal(m.by_rate.items[1].auto, true);
+  assert.equal(m.by_rate.items[1].pct, -7);
+  assert.deepEqual(m.by_points.items.map((r) => r.date), ["1999-01-01", "1999-02-01"], "下げ幅は圏外なので変わらない");
+  assert.equal(m.by_rate.through, "2000-01-31", "何日の終値まで反映したか");
+  assert.equal(base.by_rate.items.length, 2, "元データは書き換えない");
+});
+
 test("共通ヘッダー: 全ページに同じメニュー・☰・パンくずがあり、構造化データのパンくずと一致する", async () => {
   const root = path.resolve(SCRIPT_DIR, "..");
   const { NAV, STATIC_PAGES } = await import("./scripts/site_header.mjs");
@@ -423,13 +446,14 @@ test("共通ヘッダー: 全ページに同じメニュー・☰・パンくず
   }
 });
 
-test("トップのハブ: いまの日経平均株価・ランキング・出来事カードが最新データと一致する", () => {
+test("トップのハブ: いまの日経平均株価・ランキング・出来事カードが最新データと一致する", async () => {
   const root = path.resolve(SCRIPT_DIR, "..");
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
   const hub = html.match(/<!-- home-hub -->([\s\S]*?)<!-- \/home-hub -->/);
   assert.ok(hub, "index.html にハブのマーカーがある");
   const state = JSON.parse(fs.readFileSync(path.join(root, "state.json"), "utf8"));
-  const daily = JSON.parse(fs.readFileSync(path.join(root, "History/events/features/daily-drops.json"), "utf8"));
+  const { loadDailyRanking } = await import("./scripts/daily_ranking.mjs");
+  const daily = loadDailyRanking(path.join(root, "History/events/features"));
   const summary = JSON.parse(fs.readFileSync(path.join(root, "events/summary.json"), "utf8"));
   assert.ok(hub[1].includes(Math.round(state.metrics.close).toLocaleString("ja-JP")), "終値が state.json と一致");
   const top = daily.by_rate.items[0];
