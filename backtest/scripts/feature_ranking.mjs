@@ -66,7 +66,7 @@ export function crashRankingHtml({ rows, daily = null, slugOf = {}, siteUrl }) {
   const d = daily ? rankDaily(daily, slugOf) : null;
   const pct2 = (p) => `−${Math.abs(p).toFixed(2)}%`;
   const yenDown = (v) => `${Math.round(Math.abs(v)).toLocaleString("ja-JP")}円`;
-  const dayName = (it) => (it.slug ? `<a href="/events/${esc(it.slug)}">${esc(ymd(it.date))}</a>` : esc(ymd(it.date))) + (it.auto ? "※" : "") + (it.label ? `<small>${esc(it.label)}</small>` : "");
+  const dayName = (it) => (it.slug ? `<a href="/events/${esc(it.slug)}" data-ga="rank_row">${esc(ymd(it.date))}</a>` : esc(ymd(it.date))) + (it.auto ? "※" : "") + (it.label ? `<small>${esc(it.label)}</small>` : "");
   const url = `${siteUrl}/crash-ranking`;
   const years = byDrawdown.map((r) => Number(r.year));
   const y0 = Math.min(...years), y1 = Math.max(...years);
@@ -227,6 +227,17 @@ export function crashRankingHtml({ rows, daily = null, slugOf = {}, siteUrl }) {
     .faq details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0 0;}
     .faq summary{cursor:pointer;font-weight:700;} .faq p{margin:8px 0 0;color:var(--ink-2);font-size:14.5px;}
     .note{color:var(--muted);font-size:12px;margin:10px 0 0;line-height:1.7;}
+    tr.lk{cursor:pointer;} tr.lk:hover{background:var(--bg);}
+    th.go,td.go{width:1em;padding-left:0;color:var(--muted);font-size:18px;line-height:1.1;}
+    .nr{background:var(--surface);border:2px solid var(--red);border-radius:14px;padding:16px;margin:16px 0 0;}
+    .nr h3{margin:0 0 4px;font-size:17px;} .nr>p{margin:0 0 12px;color:var(--ink-2);font-size:13.5px;line-height:1.6;}
+    .nr-card{display:flex;align-items:center;gap:12px;padding:12px;margin:10px 0 0;border:1px solid var(--line);border-radius:12px;color:inherit;line-height:1.45;}
+    .nr-card:hover{text-decoration:none;background:var(--bg);}
+    .nr-rk{font-weight:800;color:var(--red);font-size:13px;min-width:2.4em;} .nr-t{flex:1;min-width:0;}
+    .nr-t b{display:block;font-size:15px;} .nr-t span{font-size:12.5px;color:var(--ink-2);}
+    .nr-t b .nr-y{font-size:inherit;color:inherit;white-space:nowrap;}
+    .nr-go{font-size:12.5px;font-weight:800;color:var(--accent);white-space:nowrap;}
+    .src{margin:10px 0 0;} .src summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--muted);}
     .cta{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:12px;padding:18px 20px;margin:10px 0 0;}
     .cta b{font-size:15.5px;} .cta p{color:var(--ink-2);font-size:14px;margin:4px 0 12px;}
     .btn{display:inline-block;background:var(--red);color:#fff;font-weight:700;padding:11px 20px;border-radius:10px;} .btn:hover{text-decoration:none;filter:brightness(1.05);}
@@ -253,7 +264,7 @@ export function crashRankingHtml({ rows, daily = null, slugOf = {}, siteUrl }) {
     </nav>
 
 
-${d ? dailyHtml(d, daily, { pct2, yenDown, dayName }) : ""}
+${d ? dailyHtml(d, daily, { pct2, yenDown, dayName, crashes: byDrawdown }) : ""}
     <section aria-labelledby="h-dd">
       <h2 id="h-dd">高値から底までの下落率ランキング</h2>
       <p class="lead">1日ではなく、下落前の高値から、その局面の底までの下落率が大きい順です。出来事の名前から、チャートと当時のニュースを見られます。</p>
@@ -294,6 +305,12 @@ ${d ? dailyHtml(d, daily, { pct2, yenDown, dayName }) : ""}
       if (i0 >= 0) box.scrollIntoView();
       window.addEventListener("hashchange", function () { var k = tabs.findIndex(function (a) { return a.hash === location.hash; }); if (k >= 0) { show(k, false); box.scrollIntoView(); } });
     })();
+    // リンクのある行は、行のどこを押しても行内のリンクを開く(リンク自体・文字選択中は除く)
+    document.addEventListener("click", function (e) {
+      var tr = e.target.closest && e.target.closest("tr.lk"); if (!tr || e.target.closest("a")) return;
+      if (window.getSelection && String(window.getSelection())) return;
+      var a = tr.querySelector("a[href]"); if (a) a.click();
+    });
     </script>
 
     <section aria-labelledby="h-pt">
@@ -351,18 +368,24 @@ function afterNote(list, items) {
 }
 
 // 1日の下落ランキングの節(/crash-ranking の先頭)。数値はすべて daily-drops.json(出典つきの手入力)から
-function dailyHtml(d, daily, { pct2, yenDown, dayName }) {
-  const rateRows = d.byRate.map((it, i) => `<tr>
+function dailyHtml(d, daily, { pct2, yenDown, dayName, crashes = [] }) {
+  // 行全体を押せるように(リンクのある行だけ。押すと行内のリンクを開く。末尾の › は目印)
+  const rowOpen = (it) => (it.slug ? `<tr class="lk">` : `<tr>`);
+  const go = (it) => `<td class="go" aria-hidden="true">${it.slug ? "›" : ""}</td>`;
+  const next = nextReadHtml(d.byRate, crashes, pct2);
+  const rateRows = d.byRate.map((it, i) => `${rowOpen(it)}
           <td class="rk">${i + 1}</td>
           <th scope="row">${dayName(it)}</th>
           <td class="neg">${pct2(it.pct)}</td>
           <td class="opt">${yenDown(it.change)}安</td>
           <td class="opt">${Number(it.close).toLocaleString("ja-JP", { minimumFractionDigits: 2 })}円</td>
+          ${go(it)}
         </tr>`).join("\n        ");
-  const ptRows = d.byPoints.map((it, i) => `<tr>
+  const ptRows = d.byPoints.map((it, i) => `${rowOpen(it)}
           <td class="rk">${i + 1}</td>
           <th scope="row">${dayName(it)}</th>
           <td class="neg">${yenDown(it.change)}安</td>
+          ${go(it)}
         </tr>`).join("\n        ");
   const recent = d.recent.length ? `
       <p class="note">${esc(daily.recent.title)}：${d.recent.map((it) => `${esc(ymd(it.date))}は${pct2(it.pct)}（${yenDown(it.change)}安、終値${Number(it.close).toLocaleString("ja-JP", { minimumFractionDigits: 2 })}円）`).join("、")}。出典：${d.recent.map((it) => esc(it.source)).join("／")}。</p>` : "";
@@ -371,24 +394,54 @@ function dailyHtml(d, daily, { pct2, yenDown, dayName }) {
       <h2 id="h-day">【歴代】1日の下落率ランキング</h2>
       <p class="lead">日経平均株価が、前日の終値から1日で大きく下げた日を、下落率の大きい順に並べました。日付に下線があるものは、その出来事のチャートと当時のニュースを見られます。</p>
       <div class="tbl"><table>
-        <thead><tr><th scope="col">順位</th><th scope="col">日付</th><th scope="col">下落率</th><th scope="col" class="opt">下げ幅</th><th scope="col" class="opt">終値</th></tr></thead>
+        <thead><tr><th scope="col">順位</th><th scope="col">日付</th><th scope="col">下落率</th><th scope="col" class="opt">下げ幅</th><th scope="col" class="opt">終値</th><th class="go" aria-hidden="true"></th></tr></thead>
         <tbody>
         ${rateRows}
         </tbody>
-      </table></div>
+      </table></div>${next}
+      <details class="src"><summary>出典と注記</summary>
       <p class="note">${esc(ymd(daily.by_rate.as_of))}時点の表の出典：${esc(daily.by_rate.source)}（<a href="${esc(daily.by_rate.url)}" rel="nofollow noopener" target="_blank">PDF</a>）。${daily.by_rate.change_source ? esc(daily.by_rate.change_source) + "。" : ""}${afterNote(daily.by_rate, d.byRate)}下げ幅は円未満を四捨五入しています。</p>${recent}
+      </details>
     </section>
 
     <section aria-labelledby="h-pt-day">
       <h2 id="h-pt-day">【歴代】1日の下げ幅ランキング</h2>
       <p class="lead">同じ日の下落を、下げ幅（円）の大きい順に並べました。株価の水準が高い近年ほど、下げ幅は大きくなりやすくなります。</p>
       <div class="tbl"><table>
-        <thead><tr><th scope="col">順位</th><th scope="col">日付</th><th scope="col">下げ幅</th></tr></thead>
+        <thead><tr><th scope="col">順位</th><th scope="col">日付</th><th scope="col">下げ幅</th><th class="go" aria-hidden="true"></th></tr></thead>
         <tbody>
         ${ptRows}
         </tbody>
       </table></div>
+      <details class="src"><summary>出典と注記</summary>
       <p class="note">${esc(ymd(daily.by_points.as_of))}の取引までの出典：${esc(daily.by_points.source)}（<a href="${esc(daily.by_points.url)}" rel="nofollow noopener" target="_blank">株トレ</a>）。${afterNote(daily.by_points, d.byPoints)}円未満は四捨五入しています。</p>
+      </details>
     </section>
 `;
+}
+
+/**
+ * 1日の下落率ランキングの直下に置く「次に読む」カード(表を見て帰る人に、次の1ページを見せる)。
+ * 上位から、イベントページのある出来事を重複なしで3つ。高値回復までの期間はそのイベントの結論データから。
+ */
+export function nextReadHtml(byRate, crashes, pct2) {
+  const bySlug = new Map(crashes.map((r) => [r.slug, r]));
+  const seen = new Set(), picks = [];
+  byRate.forEach((it, i) => {
+    if (picks.length >= 3 || !it.slug || seen.has(it.slug) || !bySlug.has(it.slug)) return;
+    seen.add(it.slug);
+    picks.push({ it, rank: i + 1, ev: bySlug.get(it.slug) });
+  });
+  if (!picks.length) return "";
+  const cards = picks.map(({ it, rank, ev }, k) => `<a class="nr-card" href="/events/${esc(ev.slug)}" data-ga="next_read" data-ga-slot="${k + 1}">
+          <span class="nr-rk">${rank}位</span>
+          <span class="nr-t"><b>${esc(ev.title)}<span class="nr-y">（${esc(ev.year)}年）</span></b><span>1日で${pct2(it.pct)} → 高値回復まで${recoverStr(ev.c)}</span></span>
+          <span class="nr-go">見る ›</span>
+        </a>`).join("\n        ");
+  return `
+      <div class="nr">
+        <h3>上位の暴落、その後どうなった？</h3>
+        <p>1日の下落率が大きくても、下落前の高値を回復するまでの期間はさまざまです。当時のチャートとニュースで確かめられます。</p>
+        ${cards}
+      </div>`;
 }

@@ -101,6 +101,7 @@
   //   share              … 「今の相場」ページの Xシェアボタン(#share-x)。シミュレーターのシェアは simulate_share で別計測
   //   x_follow           … X のアカウントへのリンク(シェア用の /intent/ は除く)
   //   crash_banner_click … 急落バナーの「過去の暴落と比べる →」
+  //   data-ga="名前"     … そのリンクの押下を「名前」のイベントで送る(rank_row: ランキングの行 / next_read: 次に読むカード)
   function gaEvent(name, params) {
     try { if (typeof window.gtag === "function") window.gtag("event", name, params); } catch (e) { /* 計測失敗は無視 */ }
   }
@@ -110,6 +111,8 @@
     var page = location.pathname;
     if (a.id === "share-x") { gaEvent("share", { method: "x", content_type: "page", item_id: page, page: page }); return; }
     if (a.classList.contains("cm-more")) { gaEvent("crash_banner_click", { page: page }); return; }
+    // data-ga を付けたリンク(例: /crash-ranking の rank_row・next_read)。回遊の計測用
+    if (a.dataset && a.dataset.ga) { gaEvent(a.dataset.ga, { page: page, link_url: a.pathname, slot: a.dataset.gaSlot || "" }); return; }
     var host = a.hostname.replace(/^www\./, "");
     if ((host === "x.com" || host === "twitter.com") && a.pathname.indexOf("/intent/") !== 0) {
       gaEvent("x_follow", { page: page });
