@@ -66,7 +66,7 @@ export function crashRankingHtml({ rows, daily = null, slugOf = {}, siteUrl }) {
   const d = daily ? rankDaily(daily, slugOf) : null;
   const pct2 = (p) => `−${Math.abs(p).toFixed(2)}%`;
   const yenDown = (v) => `${Math.round(Math.abs(v)).toLocaleString("ja-JP")}円`;
-  const dayName = (it) => (it.slug ? `<a href="/events/${esc(it.slug)}">${esc(ymd(it.date))}</a>` : esc(ymd(it.date))) + (it.label ? `<small>${esc(it.label)}</small>` : "");
+  const dayName = (it) => (it.slug ? `<a href="/events/${esc(it.slug)}">${esc(ymd(it.date))}</a>` : esc(ymd(it.date))) + (it.auto ? "※" : "") + (it.label ? `<small>${esc(it.label)}</small>` : "");
   const url = `${siteUrl}/crash-ranking`;
   const years = byDrawdown.map((r) => Number(r.year));
   const y0 = Math.min(...years), y1 = Math.max(...years);
@@ -343,6 +343,13 @@ ${d ? dailyHtml(d, daily, { pct2, yenDown, dayName }) : ""}
 `;
 }
 
+// 出典の表の日付より後を、終値から計算して反映したことの注記(daily_ranking.mjs の through / auto)
+function afterNote(list, items) {
+  if (!list.through || list.through <= list.as_of) return "";
+  const marked = items.some((it) => it.auto) ? "※の日は、" : "";
+  return `${esc(ymd(list.as_of))}より後は、${esc(ymd(list.through))}までの日経平均株価の終値（Stooq/FRED）から計算して順位に反映しています${marked ? `（${marked}この計算によるものです）` : ""}。`;
+}
+
 // 1日の下落ランキングの節(/crash-ranking の先頭)。数値はすべて daily-drops.json(出典つきの手入力)から
 function dailyHtml(d, daily, { pct2, yenDown, dayName }) {
   const rateRows = d.byRate.map((it, i) => `<tr>
@@ -361,7 +368,7 @@ function dailyHtml(d, daily, { pct2, yenDown, dayName }) {
       <p class="note">${esc(daily.recent.title)}：${d.recent.map((it) => `${esc(ymd(it.date))}は${pct2(it.pct)}（${yenDown(it.change)}安、終値${Number(it.close).toLocaleString("ja-JP", { minimumFractionDigits: 2 })}円）`).join("、")}。出典：${d.recent.map((it) => esc(it.source)).join("／")}。</p>` : "";
   return `
     <section aria-labelledby="h-day">
-      <h2 id="h-day">1日の下落率ランキング（歴代）</h2>
+      <h2 id="h-day">【歴代】1日の下落率ランキング</h2>
       <p class="lead">日経平均株価が、前日の終値から1日で大きく下げた日を、下落率の大きい順に並べました。日付に下線があるものは、その出来事のチャートと当時のニュースを見られます。</p>
       <div class="tbl"><table>
         <thead><tr><th scope="col">順位</th><th scope="col">日付</th><th scope="col">下落率</th><th scope="col" class="opt">下げ幅</th><th scope="col" class="opt">終値</th></tr></thead>
@@ -369,11 +376,11 @@ function dailyHtml(d, daily, { pct2, yenDown, dayName }) {
         ${rateRows}
         </tbody>
       </table></div>
-      <p class="note">${esc(ymd(daily.by_rate.as_of))}時点。出典：${esc(daily.by_rate.source)}（<a href="${esc(daily.by_rate.url)}" rel="nofollow noopener" target="_blank">PDF</a>）。${daily.by_rate.change_source ? esc(daily.by_rate.change_source) + "。" : ""}下げ幅は円未満を四捨五入しています。</p>${recent}
+      <p class="note">${esc(ymd(daily.by_rate.as_of))}時点の表の出典：${esc(daily.by_rate.source)}（<a href="${esc(daily.by_rate.url)}" rel="nofollow noopener" target="_blank">PDF</a>）。${daily.by_rate.change_source ? esc(daily.by_rate.change_source) + "。" : ""}${afterNote(daily.by_rate, d.byRate)}下げ幅は円未満を四捨五入しています。</p>${recent}
     </section>
 
     <section aria-labelledby="h-pt-day">
-      <h2 id="h-pt-day">1日の下げ幅ランキング（歴代）</h2>
+      <h2 id="h-pt-day">【歴代】1日の下げ幅ランキング</h2>
       <p class="lead">同じ日の下落を、下げ幅（円）の大きい順に並べました。株価の水準が高い近年ほど、下げ幅は大きくなりやすくなります。</p>
       <div class="tbl"><table>
         <thead><tr><th scope="col">順位</th><th scope="col">日付</th><th scope="col">下げ幅</th></tr></thead>
@@ -381,7 +388,7 @@ function dailyHtml(d, daily, { pct2, yenDown, dayName }) {
         ${ptRows}
         </tbody>
       </table></div>
-      <p class="note">${esc(ymd(daily.by_points.as_of))}の取引まで。出典：${esc(daily.by_points.source)}（<a href="${esc(daily.by_points.url)}" rel="nofollow noopener" target="_blank">株トレ</a>）。円未満は四捨五入しています。</p>
+      <p class="note">${esc(ymd(daily.by_points.as_of))}の取引までの出典：${esc(daily.by_points.source)}（<a href="${esc(daily.by_points.url)}" rel="nofollow noopener" target="_blank">株トレ</a>）。${afterNote(daily.by_points, d.byPoints)}円未満は四捨五入しています。</p>
     </section>
 `;
 }
