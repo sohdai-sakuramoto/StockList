@@ -466,6 +466,7 @@ test("上昇率ランキング: 手入力データの出典・整合と、ペー
   const html = fs.readFileSync(path.join(root, "rise-ranking.html"), "utf8");
   for (const id of ["h-rate", "h-pts"]) assert.ok(html.includes(`id="${id}"`) && html.includes(`href="#${id}"`), `タブ ${id}`);
   assert.ok(html.includes('href="/crash-ranking"'), "暴落ランキングへのリンク");
+  assert.ok(fs.readFileSync(path.join(root, "crash-ranking.html"), "utf8").includes('href="/rise-ranking"'), "暴落ランキングから上昇率ランキングへのリンク");
   assert.ok(fs.readFileSync(path.join(root, "sitemap.xml"), "utf8").includes("/rise-ranking</loc>"), "sitemap に載っている");
 });
 
