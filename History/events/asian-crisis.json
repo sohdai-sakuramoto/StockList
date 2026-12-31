@@ -2,7 +2,7 @@
   "id": "asian-crisis",
   "title": "アジア通貨危機",
   "source": "real",
-  "generated_at": "2026-12-29T17:01:40.009Z",
+  "generated_at": "2026-12-30T18:44:32.623Z",
   "granularity": "week",
   "window": [
     "1997-07-01",
@@ -42,7 +42,7 @@
       "close": 20196.42
     },
     "later_low": null,
-    "as_of": "2026-12-29"
+    "as_of": "2026-12-30"
   },
   "points": [
     {

@@ -2,7 +2,7 @@
   "id": "dodge-recession",
   "title": "ドッジ不況",
   "source": "real",
-  "generated_at": "2026-12-29T17:01:39.960Z",
+  "generated_at": "2026-12-30T18:44:32.560Z",
   "granularity": "week",
   "window": [
     "1949-05-17",
@@ -42,7 +42,7 @@
       "close": 176.21
     },
     "later_low": null,
-    "as_of": "2026-12-29"
+    "as_of": "2026-12-30"
   },
   "points": [
     {
