@@ -477,6 +477,18 @@ test("暴落ランキング: タブの切り替え先がすべて存在し、全
   assert.ok(html.includes('class="rk-dock"'), "画面下の次の一歩");
 });
 
+test("暴落ランキング: 1日の下落率の表の直下に「次に読む」3枚があり、行と出典の折りたたみがそろっている", () => {
+  const html = fs.readFileSync(path.resolve(SCRIPT_DIR, "..", "crash-ranking.html"), "utf8");
+  const sec = html.match(/<section aria-labelledby="h-day">[\s\S]*?<\/section>/)[0];
+  const cards = [...sec.matchAll(/<a class="nr-card" href="\/events\/([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(cards.length, 3, "カードは3枚");
+  assert.equal(new Set(cards).size, 3, "同じ出来事を重ねない");
+  for (const slug of cards) assert.ok(fs.existsSync(path.resolve(SCRIPT_DIR, "..", "events", `${slug}.html`)), `/events/${slug} がある`);
+  assert.ok(sec.indexOf('class="nr"') < sec.indexOf('class="src"'), "カードは出典より前");
+  assert.ok(/<details class="src"><summary>出典と注記<\/summary>\s*<p class="note">[^<]*出典/.test(sec), "出典は折りたたみの中に残す");
+  for (const tr of sec.match(/<tr class="lk">[\s\S]*?<\/tr>/g)) assert.ok(/<a href="\/events\//.test(tr) && tr.includes("›"), "押せる行にはリンクと目印がある");
+});
+
 test("出来事ページ: 目次の移動先がすべてあり、前後の出来事が年代順に正しくつながる", () => {
   const root = path.resolve(SCRIPT_DIR, "..");
   const viewer = fs.readFileSync(path.join(root, "events/viewer.js"), "utf8");
