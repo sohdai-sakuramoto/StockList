@@ -423,11 +423,58 @@ test("1日の下落ランキング: 出典の表の日付より後の下落だ�
   assert.equal(base.by_rate.items.length, 2, "元データは書き換えない");
 });
 
+test("1日の上昇ランキング: 出典の表の日付より後の上昇だけを終値から計算し、大きい順に差し込む", async () => {
+  const { mergeDailyRises, risesAfter } = await import("./scripts/daily_ranking.mjs");
+  const base = {
+    by_rate: { as_of: "2000-01-04", items: [{ date: "1999-01-01", pct: 10, change: 100 }, { date: "1999-02-01", pct: 6, change: 60 }] },
+    by_points: { as_of: "2000-01-04", items: [{ date: "1999-01-01", pct: 10, change: 100 }, { date: "1999-02-01", pct: 6, change: 60 }] },
+  };
+  const rows = [
+    { date: "2000-01-04", close: 500 },
+    { date: "2000-01-05", close: 535 },  // +7%(上昇率2位に入る)・+35円(上げ幅は圏外)
+    { date: "2000-01-06", close: 520 },  // 下落は数えない
+  ];
+  assert.deepEqual(risesAfter(rows, "2000-01-04").map((r) => r.date), ["2000-01-05"]);
+  const m = mergeDailyRises(base, rows);
+  assert.deepEqual(m.by_rate.items.map((r) => r.date), ["1999-01-01", "2000-01-05"]);
+  assert.equal(m.by_rate.items[1].auto, true);
+  assert.equal(m.by_rate.items[1].pct, 7);
+  assert.deepEqual(m.by_points.items.map((r) => r.date), ["1999-01-01", "1999-02-01"]);
+});
+
+test("上昇率ランキング: 手入力データの出典・整合と、ページの表・暴落期間の判定", async () => {
+  const root = path.resolve(SCRIPT_DIR, "..");
+  const real = JSON.parse(fs.readFileSync(path.join(root, "History/events/features/daily-rises.json"), "utf8"));
+  for (const k of ["by_rate", "by_points"]) {
+    assert.ok(real[k].source && real[k].url && real[k].as_of && real[k].checked, `${k} に出典・確認日がある`);
+    assert.equal(real[k].items.length, 10);
+    for (const it of real[k].items) assert.ok(it.change > 0 && it.close > 0, `${it.date}: 上げ幅・終値がある`);
+  }
+  for (const it of real.by_rate.items) {
+    const prev = it.close - it.change;
+    assert.ok(Math.abs((it.change / prev) * 100 - it.pct) < 0.01, `${it.date}: 上げ幅・終値と上昇率が合わない`);
+  }
+  const { rankRises } = await import("./scripts/rise_ranking.mjs");
+  const events = JSON.parse(fs.readFileSync(path.join(root, "History/events/events.json"), "utf8"));
+  const r = rankRises(real, events);
+  assert.equal(r.byRate[0].date, "2008-10-14", "上昇率1位");
+  assert.equal(r.byPoints[0].date, "2024-08-06", "出典の表の上げ幅1位");
+  for (const it of r.facts.rateDuring) {
+    const ev = events.find((e) => e.slug === it.slug);
+    assert.ok(ev && ev.window[0] <= it.date && it.date <= ev.window[1], `${it.date} は ${it.label} の期間内`);
+  }
+  const html = fs.readFileSync(path.join(root, "rise-ranking.html"), "utf8");
+  for (const id of ["h-rate", "h-pts"]) assert.ok(html.includes(`id="${id}"`) && html.includes(`href="#${id}"`), `タブ ${id}`);
+  assert.ok(html.includes('href="/crash-ranking"'), "暴落ランキングへのリンク");
+  assert.ok(fs.readFileSync(path.join(root, "crash-ranking.html"), "utf8").includes('href="/rise-ranking"'), "暴落ランキングから上昇率ランキングへのリンク");
+  assert.ok(fs.readFileSync(path.join(root, "sitemap.xml"), "utf8").includes("/rise-ranking</loc>"), "sitemap に載っている");
+});
+
 test("共通ヘッダー: 全ページに同じメニュー・☰・パンくずがあり、構造化データのパンくずと一致する", async () => {
   const root = path.resolve(SCRIPT_DIR, "..");
   const { NAV, STATIC_PAGES } = await import("./scripts/site_header.mjs");
   const events = fs.readdirSync(path.join(root, "events")).filter((f) => f.endsWith(".html")).map((f) => `events/${f}`);
-  const pages = [...STATIC_PAGES.map((p) => p.file), "timeline.html", "crash-ranking.html", "war-and-stocks.html", ...events];
+  const pages = [...STATIC_PAGES.map((p) => p.file), "timeline.html", "crash-ranking.html", "rise-ranking.html", "war-and-stocks.html", ...events];
   for (const f of pages) {
     const html = fs.readFileSync(path.join(root, f), "utf8");
     assert.equal((html.match(/<header class="sh">/g) || []).length, 1, `${f}: 共通ヘッダーが1つ`);

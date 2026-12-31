@@ -19,7 +19,8 @@ import { warFeatureHtml } from "./feature_war.mjs";
 import { crashRankingHtml } from "./feature_ranking.mjs";
 import { siteHeaderHtml, breadcrumbLd, injectStaticPages } from "./site_header.mjs";
 import { injectHomeHub } from "./home_hub.mjs";
-import { loadDailyRanking } from "./daily_ranking.mjs";
+import { loadDailyRanking, loadDailyRises } from "./daily_ranking.mjs";
+import { riseRankingHtml } from "./rise_ranking.mjs";
 import { selectCompare, selectRelated, compareHtml, nextReadHtml, followHtml } from "./event_nav.mjs";
 
 const SITE_URL = "https://www.stocklist.jp"; // ← 独自ドメイン導入時に変更
@@ -529,6 +530,7 @@ function main() {
     { loc: `${SITE_URL}/history`, pri: "0.8" },
     { loc: `${SITE_URL}/timeline`, pri: "0.8" },
     { loc: `${SITE_URL}/crash-ranking`, pri: "0.8" },
+    { loc: `${SITE_URL}/rise-ranking`, pri: "0.8" },
     { loc: `${SITE_URL}/war-and-stocks`, pri: "0.8" },
     { loc: `${SITE_URL}/now`, pri: "0.7" },
     { loc: `${SITE_URL}/disclosure`, pri: "0.3" },
@@ -577,6 +579,13 @@ function main() {
   const slugOf = Object.fromEntries(Object.entries(info).map(([id, v]) => [id, v.slug]));
   fs.writeFileSync(path.join(REPO_ROOT, "crash-ranking.html"), crashRankingHtml({ rows: ranking, daily, slugOf, siteUrl: SITE_URL }), "utf8");
   console.log(`[out] crash-ranking.html (${ranking.length}件)`);
+
+  // 横断ページ「上昇率ランキング」: 1日の上昇(手入力・出典つき + それ以降は終値から計算)
+  const rises = loadDailyRises(path.join(DATA_DIR, "features"));
+  if (rises) {
+    fs.writeFileSync(path.join(REPO_ROOT, "rise-ranking.html"), riseRankingHtml({ daily: rises, events: ALL, siteUrl: SITE_URL }), "utf8");
+    console.log("[out] rise-ranking.html");
+  } else console.warn("[warn] features/daily-rises.json が無いため、上昇率ランキングは省略");
 
   // 特集「戦争と株価」: 書籍データ(株価20年) + 現代の戦争の実データ(build_feature_data.mjs)
   const book = loadBook("kabuka20");

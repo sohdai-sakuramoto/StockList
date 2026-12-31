@@ -325,6 +325,7 @@ ${d ? dailyHtml(d, daily, { pct2, yenDown, dayName, crashes: byDrawdown }) : ""}
         ${d ? `<li>1日の下げ幅（円）の上位には近年の下落が多く入りますが、下落率の上位は${esc(ymd(r1.date))}など過去の暴落が中心です。株価の水準が高いと、同じ下落率でも下げ幅は大きくなります。</li>` : ""}
         <li>下落率が大きい上位3件（${esc(names(f.top3))}）は、いずれも高値の回復に${f.top3MinYears}年以上かかりました。</li>
         <li>1年以内に高値を回復したのは${f.withinYear.length}件（${esc(names(f.withinYear))}）です。下落の大きさと回復の早さは、局面ごとに大きく異なります。</li>
+        <li>暴落の最中や直後には、歴史的な急騰も起きています。1日の上昇率・上げ幅の歴代記録は<a href="/rise-ranking">上昇率ランキング</a>にまとめています。</li>
         <li>これは過去の結果をまとめたもので、今後の値動きを示すものではありません。</li>
       </ul></div>
     </section>

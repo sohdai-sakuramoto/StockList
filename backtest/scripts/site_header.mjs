@@ -27,6 +27,7 @@ export const NAV = [
 export const DRAWER = [
   { title: "相場の歴史", links: [
     { href: "/crash-ranking", label: "暴落ランキング" },
+    { href: "/rise-ranking", label: "上昇率ランキング" },
     { href: "/history", label: "出来事一覧" },
     { href: "/timeline", label: "年表" },
   ] },

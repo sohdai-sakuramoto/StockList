@@ -1,0 +1,42 @@
+{
+  "_comment": "日経平均の1日の上昇ランキング(/rise-ranking)。手入力のデータ。数値を変えるときは出典(source/url)と確認日(checked)も必ず更新する。event は History/events/events.json の id(関連ページへのリンク)。上昇率の表(MUFG)と株カリンの表は1〜10位が一致することを確認済み。",
+  "by_rate": {
+    "title": "1日の上昇率ランキング",
+    "as_of": "2024-08-07",
+    "source": "日本経済新聞社のデータをもとに三菱UFJアセットマネジメントが作成した表(2024年8月7日現在)",
+    "url": "https://www.am.mufg.jp/report/investigate/column_240808.pdf",
+    "checked": "2026-12-31",
+    "items": [
+      { "date": "2008-10-14", "pct": 14.15, "change": 1171.14, "close": 9447.57, "label": "リーマンショック", "event": "lehman" },
+      { "date": "1990-10-02", "pct": 13.24, "change": 2676.55, "close": 22898.41, "label": "バブル崩壊", "event": "bubble-collapse" },
+      { "date": "1949-12-15", "pct": 11.29, "change": 11.12, "close": 109.62, "label": "ドッジ不況", "event": "dodge-recession" },
+      { "date": "2024-08-06", "pct": 10.23, "change": 3217.04, "close": 34675.46, "label": "令和のブラックマンデー", "event": "reiwa-black-monday" },
+      { "date": "2008-10-30", "pct": 9.96, "change": 817.86, "close": 9029.76, "label": "リーマンショック", "event": "lehman" },
+      { "date": "1987-10-21", "pct": 9.30, "change": 2037.32, "close": 23947.40, "label": "ブラックマンデー", "event": "black-monday-1987" },
+      { "date": "2020-03-25", "pct": 8.04, "change": 1454.28, "close": 19546.63, "label": "コロナショック", "event": "covid" },
+      { "date": "1997-11-17", "pct": 7.96, "change": 1200.80, "close": 16283.32, "label": "アジア通貨危機", "event": "asian-crisis" },
+      { "date": "1994-01-31", "pct": 7.84, "change": 1471.24, "close": 20229.12, "label": "", "event": "" },
+      { "date": "2008-10-29", "pct": 7.74, "change": 589.98, "close": 8211.90, "label": "リーマンショック", "event": "lehman" }
+    ],
+    "change_source": "上げ幅は株カリン「【歴代】日経平均株価 下落率・上昇率ランキング」(https://kabukarin.net/?p=5677、2025年4月10日更新)"
+  },
+  "by_points": {
+    "title": "1日の上げ幅ランキング",
+    "as_of": "2024-08-07",
+    "source": "日本経済新聞社のデータをもとに三菱UFJアセットマネジメントが作成した表(2024年8月7日現在)",
+    "url": "https://www.am.mufg.jp/report/investigate/column_240808.pdf",
+    "checked": "2026-12-31",
+    "items": [
+      { "date": "2024-08-06", "change": 3217.04, "close": 34675.46, "label": "令和のブラックマンデー", "event": "reiwa-black-monday" },
+      { "date": "1990-10-02", "change": 2676.55, "close": 22898.41, "label": "バブル崩壊", "event": "bubble-collapse" },
+      { "date": "1987-10-21", "change": 2037.32, "close": 23947.40, "label": "ブラックマンデー", "event": "black-monday-1987" },
+      { "date": "1994-01-31", "change": 1471.24, "close": 20229.12, "label": "", "event": "" },
+      { "date": "1990-03-26", "change": 1468.33, "close": 31840.49, "label": "バブル崩壊", "event": "bubble-collapse" },
+      { "date": "2020-03-25", "change": 1454.28, "close": 19546.63, "label": "コロナショック", "event": "covid" },
+      { "date": "1990-08-15", "change": 1439.59, "close": 28112.12, "label": "バブル崩壊", "event": "bubble-collapse" },
+      { "date": "2015-09-09", "change": 1343.43, "close": 18770.51, "label": "", "event": "" },
+      { "date": "1992-04-10", "change": 1252.51, "close": 17850.66, "label": "バブル崩壊", "event": "bubble-collapse" },
+      { "date": "1988-01-06", "change": 1215.22, "close": 22790.50, "label": "ブラックマンデー", "event": "black-monday-1987" }
+    ]
+  }
+}

@@ -20,8 +20,8 @@ import path from "node:path";
 
 const r2 = (x) => Math.round(x * 100) / 100;
 
-/** as_of より後の日の、前営業日比の騰落(下落のみ) */
-export function dropsAfter(rows, asOf) {
+/** as_of より後の日の、前営業日比の騰落(dir = "down" は下落のみ、"up" は上昇のみ) */
+export function movesAfter(rows, asOf, dir = "down") {
   const out = [];
   for (let i = 1; i < rows.length; i++) {
     const cur = rows[i], prev = rows[i - 1];
@@ -29,18 +29,22 @@ export function dropsAfter(rows, asOf) {
     // データの欠落で数日分の下落を1日にまとめて数えないよう、前の終値から10日以上空いた日は使わない
     if ((Date.parse(cur.date) - Date.parse(prev.date)) / 86400000 > 10) continue;
     const change = cur.close - prev.close;
-    if (change >= 0) continue;
+    if (dir === "down" ? change >= 0 : change <= 0) continue;
     out.push({ date: cur.date, pct: r2((cur.close / prev.close - 1) * 100), change: r2(change), close: r2(cur.close), prev_close: r2(prev.close), auto: true });
   }
   return out;
 }
 
-function mergeList(list, rows, key) {
+export const dropsAfter = (rows, asOf) => movesAfter(rows, asOf, "down");
+export const risesAfter = (rows, asOf) => movesAfter(rows, asOf, "up");
+
+function mergeList(list, rows, key, dir = "down") {
   if (!list || !Array.isArray(list.items) || !list.as_of || !rows.length) return list;
   const size = list.items.length;
   const known = new Set(list.items.map((it) => it.date));
-  const extra = dropsAfter(rows, list.as_of).filter((it) => !known.has(it.date));
-  const items = [...list.items, ...extra].sort((a, b) => a[key] - b[key]).slice(0, size);
+  const extra = movesAfter(rows, list.as_of, dir).filter((it) => !known.has(it.date));
+  // 下落は値の小さい順(マイナスが大きい順)、上昇は値の大きい順
+  const items = [...list.items, ...extra].sort((a, b) => (dir === "down" ? a[key] - b[key] : b[key] - a[key])).slice(0, size);
   const through = rows[rows.length - 1].date;
   return { ...list, items, through: through > list.as_of ? through : list.as_of };
 }
@@ -55,6 +59,27 @@ export function mergeDailyRanking(base, rows) {
     by_rate: mergeList(base.by_rate, sorted, "pct"),
     by_points: mergeList(base.by_points, sorted, "change"),
   };
+}
+
+/** daily-rises.json(base)に、as_of 以降の実データの上昇を差し込んだランキングを返す(/rise-ranking 用) */
+export function mergeDailyRises(base, rows) {
+  if (!base) return null;
+  const sorted = [...rows].filter((r) => r && r.date && r.close > 0).sort((a, b) => a.date.localeCompare(b.date));
+  return {
+    ...base,
+    _comment: "自動生成(build_feature_data.mjs)。daily-rises.json の出典の表に、as_of より後の終値(Stooq/FRED)から計算した上昇を差し込んだもの。直接編集しない。",
+    by_rate: mergeList(base.by_rate, sorted, "pct", "up"),
+    by_points: mergeList(base.by_points, sorted, "change", "up"),
+  };
+}
+
+/** ページ生成用: 自動更新版(daily-rise-ranking.json)があればそれを、無ければ出典の表(daily-rises.json)を読む */
+export function loadDailyRises(featuresDir) {
+  for (const f of ["daily-rise-ranking.json", "daily-rises.json"]) {
+    const p = path.join(featuresDir, f);
+    if (fs.existsSync(p)) return JSON.parse(fs.readFileSync(p, "utf8"));
+  }
+  return null;
 }
 
 /** ページ生成用: 自動更新版(daily-ranking.json)があればそれを、無ければ出典の表(daily-drops.json)を読む */
