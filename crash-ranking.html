@@ -79,6 +79,17 @@
     .faq details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0 0;}
     .faq summary{cursor:pointer;font-weight:700;} .faq p{margin:8px 0 0;color:var(--ink-2);font-size:14.5px;}
     .note{color:var(--muted);font-size:12px;margin:10px 0 0;line-height:1.7;}
+    tr.lk{cursor:pointer;} tr.lk:hover{background:var(--bg);}
+    th.go,td.go{width:1em;padding-left:0;color:var(--muted);font-size:18px;line-height:1.1;}
+    .nr{background:var(--surface);border:2px solid var(--red);border-radius:14px;padding:16px;margin:16px 0 0;}
+    .nr h3{margin:0 0 4px;font-size:17px;} .nr>p{margin:0 0 12px;color:var(--ink-2);font-size:13.5px;line-height:1.6;}
+    .nr-card{display:flex;align-items:center;gap:12px;padding:12px;margin:10px 0 0;border:1px solid var(--line);border-radius:12px;color:inherit;line-height:1.45;}
+    .nr-card:hover{text-decoration:none;background:var(--bg);}
+    .nr-rk{font-weight:800;color:var(--red);font-size:13px;min-width:2.4em;} .nr-t{flex:1;min-width:0;}
+    .nr-t b{display:block;font-size:15px;} .nr-t span{font-size:12.5px;color:var(--ink-2);}
+    .nr-t b .nr-y{font-size:inherit;color:inherit;white-space:nowrap;}
+    .nr-go{font-size:12.5px;font-weight:800;color:var(--accent);white-space:nowrap;}
+    .src{margin:10px 0 0;} .src summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--muted);}
     .cta{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:12px;padding:18px 20px;margin:10px 0 0;}
     .cta b{font-size:15.5px;} .cta p{color:var(--ink-2);font-size:14px;margin:4px 0 12px;}
     .btn{display:inline-block;background:var(--red);color:#fff;font-weight:700;padding:11px 20px;border-radius:10px;} .btn:hover{text-decoration:none;filter:brightness(1.05);}
@@ -120,63 +131,71 @@
       <h2 id="h-day">【歴代】1日の下落率ランキング</h2>
       <p class="lead">日経平均株価が、前日の終値から1日で大きく下げた日を、下落率の大きい順に並べました。日付に下線があるものは、その出来事のチャートと当時のニュースを見られます。</p>
       <div class="tbl"><table>
-        <thead><tr><th scope="col">順位</th><th scope="col">日付</th><th scope="col">下落率</th><th scope="col" class="opt">下げ幅</th><th scope="col" class="opt">終値</th></tr></thead>
+        <thead><tr><th scope="col">順位</th><th scope="col">日付</th><th scope="col">下落率</th><th scope="col" class="opt">下げ幅</th><th scope="col" class="opt">終値</th><th class="go" aria-hidden="true"></th></tr></thead>
         <tbody>
-        <tr>
+        <tr class="lk">
           <td class="rk">1</td>
-          <th scope="row"><a href="/events/black-monday-1987">1987年10月20日</a><small>ブラックマンデー</small></th>
+          <th scope="row"><a href="/events/black-monday-1987" data-ga="rank_row">1987年10月20日</a><small>ブラックマンデー</small></th>
           <td class="neg">−14.90%</td>
           <td class="opt">3,836円安</td>
           <td class="opt">21,910.08円</td>
+          <td class="go" aria-hidden="true">›</td>
         </tr>
-        <tr>
+        <tr class="lk">
           <td class="rk">2</td>
-          <th scope="row"><a href="/events/reiwa-black-monday">2024年8月5日</a><small>令和のブラックマンデー</small></th>
+          <th scope="row"><a href="/events/reiwa-black-monday" data-ga="rank_row">2024年8月5日</a><small>令和のブラックマンデー</small></th>
           <td class="neg">−12.40%</td>
           <td class="opt">4,451円安</td>
           <td class="opt">31,458.42円</td>
+          <td class="go" aria-hidden="true">›</td>
         </tr>
-        <tr>
+        <tr class="lk">
           <td class="rk">3</td>
-          <th scope="row"><a href="/events/lehman-shock">2008年10月16日</a><small>リーマンショック</small></th>
+          <th scope="row"><a href="/events/lehman-shock" data-ga="rank_row">2008年10月16日</a><small>リーマンショック</small></th>
           <td class="neg">−11.41%</td>
           <td class="opt">1,089円安</td>
           <td class="opt">8,458.45円</td>
+          <td class="go" aria-hidden="true">›</td>
         </tr>
-        <tr>
+        <tr class="lk">
           <td class="rk">4</td>
-          <th scope="row"><a href="/events/great-east-japan-earthquake">2011年3月15日</a><small>東日本大震災</small></th>
+          <th scope="row"><a href="/events/great-east-japan-earthquake" data-ga="rank_row">2011年3月15日</a><small>東日本大震災</small></th>
           <td class="neg">−10.55%</td>
           <td class="opt">1,015円安</td>
           <td class="opt">8,605.15円</td>
+          <td class="go" aria-hidden="true">›</td>
         </tr>
-        <tr>
+        <tr class="lk">
           <td class="rk">5</td>
-          <th scope="row"><a href="/events/stalin-crash">1953年3月5日</a><small>スターリン暴落</small></th>
+          <th scope="row"><a href="/events/stalin-crash" data-ga="rank_row">1953年3月5日</a><small>スターリン暴落</small></th>
           <td class="neg">−10.00%</td>
           <td class="opt">38円安</td>
           <td class="opt">340.41円</td>
+          <td class="go" aria-hidden="true">›</td>
         </tr>
-        <tr>
+        <tr class="lk">
           <td class="rk">6</td>
-          <th scope="row"><a href="/events/lehman-shock">2008年10月10日</a><small>リーマンショック</small></th>
+          <th scope="row"><a href="/events/lehman-shock" data-ga="rank_row">2008年10月10日</a><small>リーマンショック</small></th>
           <td class="neg">−9.62%</td>
           <td class="opt">881円安</td>
           <td class="opt">8,276.43円</td>
+          <td class="go" aria-hidden="true">›</td>
         </tr>
-        <tr>
+        <tr class="lk">
           <td class="rk">7</td>
-          <th scope="row"><a href="/events/lehman-shock">2008年10月24日</a><small>リーマンショック</small></th>
+          <th scope="row"><a href="/events/lehman-shock" data-ga="rank_row">2008年10月24日</a><small>リーマンショック</small></th>
           <td class="neg">−9.60%</td>
           <td class="opt">812円安</td>
           <td class="opt">7,649.08円</td>
+          <td class="go" aria-hidden="true">›</td>
         </tr>
-        <tr>
+        <tr class="lk">
           <td class="rk">8</td>
-          <th scope="row"><a href="/events/lehman-shock">2008年10月8日</a><small>リーマンショック</small></th>
+          <th scope="row"><a href="/events/lehman-shock" data-ga="rank_row">2008年10月8日</a><small>リーマンショック</small></th>
           <td class="neg">−9.38%</td>
           <td class="opt">953円安</td>
           <td class="opt">9,203.32円</td>
+          <td class="go" aria-hidden="true">›</td>
         </tr>
         <tr>
           <td class="rk">9</td>
@@ -184,6 +203,7 @@
           <td class="neg">−8.69%</td>
           <td class="opt">201円安</td>
           <td class="opt">2,114.32円</td>
+          <td class="go" aria-hidden="true"></td>
         </tr>
         <tr>
           <td class="rk">10</td>
@@ -191,72 +211,106 @@
           <td class="neg">−7.92%</td>
           <td class="opt">1,286円安</td>
           <td class="opt">14,952.02円</td>
+          <td class="go" aria-hidden="true"></td>
         </tr>
         </tbody>
       </table></div>
+      <div class="nr">
+        <h3>上位の暴落、その後どうなった？</h3>
+        <p>1日の下落率が大きくても、下落前の高値を回復するまでの期間はさまざまです。当時のチャートとニュースで確かめられます。</p>
+        <a class="nr-card" href="/events/black-monday-1987" data-ga="next_read" data-ga-slot="1">
+          <span class="nr-rk">1位</span>
+          <span class="nr-t"><b>ブラックマンデー<span class="nr-y">（1987年）</span></b><span>1日で−14.90% → 高値回復まで約6ヶ月</span></span>
+          <span class="nr-go">見る ›</span>
+        </a>
+        <a class="nr-card" href="/events/reiwa-black-monday" data-ga="next_read" data-ga-slot="2">
+          <span class="nr-rk">2位</span>
+          <span class="nr-t"><b>令和のブラックマンデー<span class="nr-y">（2024年）</span></b><span>1日で−12.40% → 高値回復まで約13ヶ月</span></span>
+          <span class="nr-go">見る ›</span>
+        </a>
+        <a class="nr-card" href="/events/lehman-shock" data-ga="next_read" data-ga-slot="3">
+          <span class="nr-rk">3位</span>
+          <span class="nr-t"><b>リーマンショック<span class="nr-y">（2008年）</span></b><span>1日で−11.41% → 高値回復まで約8年</span></span>
+          <span class="nr-go">見る ›</span>
+        </a>
+      </div>
+      <details class="src"><summary>出典と注記</summary>
       <p class="note">2024年8月7日時点の表の出典：日本経済新聞社のデータをもとに三菱UFJアセットマネジメントが作成した表(2024年8月7日現在)（<a href="https://www.am.mufg.jp/report/investigate/column_240808.pdf" rel="nofollow noopener" target="_blank">PDF</a>）。下げ幅は株カリン「【歴代】日経平均株価 下落率・上昇率ランキング」(https://kabukarin.net/?p=5677、2025年4月10日更新)。2024年8月7日より後は、2026年12月30日までの日経平均株価の終値（Stooq/FRED）から計算して順位に反映しています。下げ幅は円未満を四捨五入しています。</p>
       <p class="note">2024年8月7日より後の大きな下落(参考)：2025年4月7日は−7.83%（2,644円安、終値31,136.58円）、2026年11月6日は−5.96%（3,643円安、終値57,434.77円）。出典：株カリン(https://kabukarin.net/?p=5677)／フィスコ「日経平均大引け：前日比3643.13円安の57434.77円」(ザイFX!掲載)。下落率は前日終値61,077.90円から計算。</p>
+      </details>
     </section>
 
     <section aria-labelledby="h-pt-day">
       <h2 id="h-pt-day">【歴代】1日の下げ幅ランキング</h2>
       <p class="lead">同じ日の下落を、下げ幅（円）の大きい順に並べました。株価の水準が高い近年ほど、下げ幅は大きくなりやすくなります。</p>
       <div class="tbl"><table>
-        <thead><tr><th scope="col">順位</th><th scope="col">日付</th><th scope="col">下げ幅</th></tr></thead>
+        <thead><tr><th scope="col">順位</th><th scope="col">日付</th><th scope="col">下げ幅</th><th class="go" aria-hidden="true"></th></tr></thead>
         <tbody>
-        <tr>
+        <tr class="lk">
           <td class="rk">1</td>
-          <th scope="row"><a href="/events/reiwa-black-monday">2024年8月5日</a><small>令和のブラックマンデー</small></th>
+          <th scope="row"><a href="/events/reiwa-black-monday" data-ga="rank_row">2024年8月5日</a><small>令和のブラックマンデー</small></th>
           <td class="neg">4,451円安</td>
+          <td class="go" aria-hidden="true">›</td>
         </tr>
-        <tr>
+        <tr class="lk">
           <td class="rk">2</td>
-          <th scope="row"><a href="/events/black-monday-1987">1987年10月20日</a><small>ブラックマンデー</small></th>
+          <th scope="row"><a href="/events/black-monday-1987" data-ga="rank_row">1987年10月20日</a><small>ブラックマンデー</small></th>
           <td class="neg">3,836円安</td>
+          <td class="go" aria-hidden="true">›</td>
         </tr>
         <tr>
           <td class="rk">3</td>
           <th scope="row">2026年11月6日</th>
           <td class="neg">3,643円安</td>
+          <td class="go" aria-hidden="true"></td>
         </tr>
         <tr>
           <td class="rk">4</td>
           <th scope="row">2026年10月15日</th>
           <td class="neg">3,318円安</td>
+          <td class="go" aria-hidden="true"></td>
         </tr>
         <tr>
           <td class="rk">5</td>
           <th scope="row">2026年11月20日※</th>
           <td class="neg">3,008円安</td>
+          <td class="go" aria-hidden="true"></td>
         </tr>
         <tr>
           <td class="rk">6</td>
           <th scope="row">2026年6月26日</th>
           <td class="neg">3,005円安</td>
+          <td class="go" aria-hidden="true"></td>
         </tr>
         <tr>
           <td class="rk">7</td>
           <th scope="row">2026年3月9日</th>
           <td class="neg">2,892円安</td>
+          <td class="go" aria-hidden="true"></td>
         </tr>
         <tr>
           <td class="rk">8</td>
           <th scope="row">2026年7月17日</th>
           <td class="neg">2,694円安</td>
+          <td class="go" aria-hidden="true"></td>
         </tr>
         <tr>
           <td class="rk">9</td>
           <th scope="row">2025年4月7日</th>
           <td class="neg">2,644円安</td>
+          <td class="go" aria-hidden="true"></td>
         </tr>
         <tr>
           <td class="rk">10</td>
           <th scope="row">2026年7月28日</th>
           <td class="neg">2,566円安</td>
+          <td class="go" aria-hidden="true"></td>
         </tr>
         </tbody>
       </table></div>
+      <details class="src"><summary>出典と注記</summary>
       <p class="note">2026年11月6日の取引までの出典：株トレ「日経平均株価の歴代値下がり幅ランキング」(0.1円単位の表記)。2024年8月5日・1987年10月20日は日本経済新聞社のデータ(三菱UFJアセットマネジメントの表)、2026年11月6日はフィスコ配信の大引け記事、2025年4月7日は株カリンの値（<a href="https://www.kabutore.biz/shisu/sisurank.html?sisu=nikkeiheikin&amp;sort=down" rel="nofollow noopener" target="_blank">株トレ</a>）。2026年11月6日より後は、2026年12月30日までの日経平均株価の終値（Stooq/FRED）から計算して順位に反映しています（※の日は、この計算によるものです）。円未満は四捨五入しています。</p>
+      </details>
     </section>
 
     <section aria-labelledby="h-dd">
@@ -537,6 +591,12 @@
       if (i0 >= 0) box.scrollIntoView();
       window.addEventListener("hashchange", function () { var k = tabs.findIndex(function (a) { return a.hash === location.hash; }); if (k >= 0) { show(k, false); box.scrollIntoView(); } });
     })();
+    // リンクのある行は、行のどこを押しても行内のリンクを開く(リンク自体・文字選択中は除く)
+    document.addEventListener("click", function (e) {
+      var tr = e.target.closest && e.target.closest("tr.lk"); if (!tr || e.target.closest("a")) return;
+      if (window.getSelection && String(window.getSelection())) return;
+      var a = tr.querySelector("a[href]"); if (a) a.click();
+    });
     </script>
 
     <section aria-labelledby="h-pt">
